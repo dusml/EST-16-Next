@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   turbopack: {
+    root:__dirname, // 현재 디랙테로리를 root로 지정
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
@@ -14,6 +15,12 @@ const nextConfig: NextConfig = {
     },
   },
   reactStrictMode: true,
+  images:{
+    remotePatterns:[
+      { protocol: 'https', hostname:'picsum.photos', pathname:'/**' },
+      { protocol: 'https', hostname:'fastly.picsum.photos', pathname:'/**' },
+    ]
+  }
 };
 
 export default nextConfig;
